@@ -1,0 +1,157 @@
+LTspice 24.1.5 for Windows
+Circuit: C:\Users\USER\Desktop\PreLab4-402101996\part1.net
+Start Time: Fri Nov 21 22:51:22 2025
+    --- Expanded Netlist ---
+V1 Vcc 0 DC=10
+R2 0 N007 R=1000
+R3 N001 N002 R=2200
+R4 N006 N007 R=2200
+R5 N005 N006 R=1000
+R6 N003 N001 R=1000
+R7 0 N005 R=10000
+R8 N004 N003 R=10000
+V2 0 Vee DC=10
+V3 VD1 0 SINE=(0,0.1,1000)
+V4 VD2 0 SINE=(0,0.2,20000)
+R1 N002 0 R=1000
+
+u1:R2 u1:X Vee noiseless R=10000000000
+u1:M1 Vcc u1:N005 N001 u1:N temp=27
+u1:D4 N002 VD1 u1:DI 
+u1:C5 N002 VD1 CAPACITANCE=1e-12 Rpar=80000000
+u1:C8 N001 Vee CAPACITANCE=2e-13
+u1:B1 0 u1:N004 I=(9.999999999999999e-06*if(if(v(vd1)<=((v(vcc)-0.9)-0.3),v(vd1),(v(vcc)-0.9)-(0.3*exp((((v(vcc)-0.9)-0.3)-v(vd1))/0.3)))>=((v(vee)+0.9)+0.3),if(v(vd1)<=((v(vcc)-0.9)-0.3),v(vd1),(v(vcc)-0.9)-(0.3*exp((((v(vcc)-0.9)-0.3)-v(vd1))/0.3))),(v(vee)+0.9)+(0.3*exp((if(v(vd1)<=((v(vcc)-0.9)-0.3),v(vd1),(v(vcc)-0.9)-(0.3*exp((((v(vcc)-0.9)-0.3)-v(vd1))/0.3)))-((v(vee)+0.9)+0.3))/0.3))))+(1e-09*v(vd1))
+u1:B2 u1:N004 0 I=(9.999999999999999e-06*if(if(v(n002)<=((v(vcc)-0.899)-0.3),v(n002),(v(vcc)-0.899)-(0.3*exp((((v(vcc)-0.899)-0.3)-v(n002))/0.3)))>=((v(vee)+0.899)+0.3),if(v(n002)<=((v(vcc)-0.899)-0.3),v(n002),(v(vcc)-0.899)-(0.3*exp((((v(vcc)-0.899)-0.3)-v(n002))/0.3))),(v(vee)+0.899)+(0.3*exp((if(v(n002)<=((v(vcc)-0.899)-0.3),v(n002),(v(vcc)-0.899)-(0.3*exp((((v(vcc)-0.899)-0.3)-v(n002))/0.3)))-((v(vee)+0.899)+0.3))/0.3))))+(1e-09*v(n002))
+u1:B3 0 u1:N005 I=(1e-06*if(if(v(u1:x)<=((v(vcc)-0.9)-0.5),v(u1:x),(v(vcc)-0.9)-(0.5*exp((((v(vcc)-0.9)-0.5)-v(u1:x))/0.5)))>=((v(vee)+0.9)+0.5),if(v(u1:x)<=((v(vcc)-0.9)-0.5),v(u1:x),(v(vcc)-0.9)-(0.5*exp((((v(vcc)-0.9)-0.5)-v(u1:x))/0.5))),(v(vee)+0.9)+(0.5*exp((if(v(u1:x)<=((v(vcc)-0.9)-0.5),v(u1:x),(v(vcc)-0.9)-(0.5*exp((((v(vcc)-0.9)-0.5)-v(u1:x))/0.5)))-((v(vee)+0.9)+0.5))/0.5))))+(1e-12*v(u1:x))
+u1:C9 Vcc VD1 CAPACITANCE=5e-13 Rpar=1120000000000 noiseless
+u1:C4 VD1 Vee CAPACITANCE=5e-13 Rpar=1120000000000 noiseless
+u1:C10 Vcc N002 CAPACITANCE=5e-13 Rpar=1120000000000 noiseless
+u1:A1 0 u1:N004 0 0 0 0 u1:X 0 OTA g=0.00015 Iout=7e-06 Cout=2.8e-11 en=9.800000000000002e-09 enk=4 Vhigh=1e+308 Vlow=-1e+308
+u1:A2 N002 VD1 0 0 0 0 0 0 OTA g=0 in=1e-13 ink=70
+u1:C2 u1:N004 0 CAPACITANCE=7.5e-13 Rpar=100000 noiseless
+u1:R1 Vcc u1:X noiseless R=10000000000
+u1:M2 Vee u1:N005 N001 u1:P temp=27
+u1:D1 N001 u1:X u1:X 
+u1:C3 u1:N005 0 CAPACITANCE=7.5e-14 Rpar=1000000 noiseless
+u1:C7 Vcc N001 CAPACITANCE=2e-13
+u1:C6 N002 Vee CAPACITANCE=5e-13 Rpar=1120000000000 noiseless
+.model u1:X D(Ron=10000 Roff=1000000000000 Vfwd=0.82 Vrev=0.82 epsilon=0.1 revepsilon=0.1)
+.model u1:N VDMOS(Vto=-0.3 Kp=0.05)
+.model u1:P VDMOS(Vto=0.3 Kp=0.05)
+.model u1:DI D(Ron=1150 Roff=1000000000 Vfwd=1 Vrev=1 epsilon=1 revepsilon=1 noiseless)
+
+u2:R2 u2:X Vee noiseless R=10000000000
+u2:M1 Vcc u2:N005 N006 u2:N temp=27
+u2:D4 N007 VD2 u2:DI 
+u2:C5 N007 VD2 CAPACITANCE=1e-12 Rpar=80000000
+u2:C8 N006 Vee CAPACITANCE=2e-13
+u2:B1 0 u2:N004 I=(9.999999999999999e-06*if(if(v(vd2)<=((v(vcc)-0.9)-0.3),v(vd2),(v(vcc)-0.9)-(0.3*exp((((v(vcc)-0.9)-0.3)-v(vd2))/0.3)))>=((v(vee)+0.9)+0.3),if(v(vd2)<=((v(vcc)-0.9)-0.3),v(vd2),(v(vcc)-0.9)-(0.3*exp((((v(vcc)-0.9)-0.3)-v(vd2))/0.3))),(v(vee)+0.9)+(0.3*exp((if(v(vd2)<=((v(vcc)-0.9)-0.3),v(vd2),(v(vcc)-0.9)-(0.3*exp((((v(vcc)-0.9)-0.3)-v(vd2))/0.3)))-((v(vee)+0.9)+0.3))/0.3))))+(1e-09*v(vd2))
+u2:B2 u2:N004 0 I=(9.999999999999999e-06*if(if(v(n007)<=((v(vcc)-0.899)-0.3),v(n007),(v(vcc)-0.899)-(0.3*exp((((v(vcc)-0.899)-0.3)-v(n007))/0.3)))>=((v(vee)+0.899)+0.3),if(v(n007)<=((v(vcc)-0.899)-0.3),v(n007),(v(vcc)-0.899)-(0.3*exp((((v(vcc)-0.899)-0.3)-v(n007))/0.3))),(v(vee)+0.899)+(0.3*exp((if(v(n007)<=((v(vcc)-0.899)-0.3),v(n007),(v(vcc)-0.899)-(0.3*exp((((v(vcc)-0.899)-0.3)-v(n007))/0.3)))-((v(vee)+0.899)+0.3))/0.3))))+(1e-09*v(n007))
+u2:B3 0 u2:N005 I=(1e-06*if(if(v(u2:x)<=((v(vcc)-0.9)-0.5),v(u2:x),(v(vcc)-0.9)-(0.5*exp((((v(vcc)-0.9)-0.5)-v(u2:x))/0.5)))>=((v(vee)+0.9)+0.5),if(v(u2:x)<=((v(vcc)-0.9)-0.5),v(u2:x),(v(vcc)-0.9)-(0.5*exp((((v(vcc)-0.9)-0.5)-v(u2:x))/0.5))),(v(vee)+0.9)+(0.5*exp((if(v(u2:x)<=((v(vcc)-0.9)-0.5),v(u2:x),(v(vcc)-0.9)-(0.5*exp((((v(vcc)-0.9)-0.5)-v(u2:x))/0.5)))-((v(vee)+0.9)+0.5))/0.5))))+(1e-12*v(u2:x))
+u2:C9 Vcc VD2 CAPACITANCE=5e-13 Rpar=1120000000000 noiseless
+u2:C4 VD2 Vee CAPACITANCE=5e-13 Rpar=1120000000000 noiseless
+u2:C10 Vcc N007 CAPACITANCE=5e-13 Rpar=1120000000000 noiseless
+u2:A1 0 u2:N004 0 0 0 0 u2:X 0 OTA g=0.00015 Iout=7e-06 Cout=2.8e-11 en=9.800000000000002e-09 enk=4 Vhigh=1e+308 Vlow=-1e+308
+u2:A2 N007 VD2 0 0 0 0 0 0 OTA g=0 in=1e-13 ink=70
+u2:C2 u2:N004 0 CAPACITANCE=7.5e-13 Rpar=100000 noiseless
+u2:R1 Vcc u2:X noiseless R=10000000000
+u2:M2 Vee u2:N005 N006 u2:P temp=27
+u2:D1 N006 u2:X u2:X 
+u2:C3 u2:N005 0 CAPACITANCE=7.5e-14 Rpar=1000000 noiseless
+u2:C7 Vcc N006 CAPACITANCE=2e-13
+u2:C6 N007 Vee CAPACITANCE=5e-13 Rpar=1120000000000 noiseless
+.model u2:X D(Ron=10000 Roff=1000000000000 Vfwd=0.82 Vrev=0.82 epsilon=0.1 revepsilon=0.1)
+.model u2:N VDMOS(Vto=-0.3 Kp=0.05)
+.model u2:P VDMOS(Vto=0.3 Kp=0.05)
+.model u2:DI D(Ron=1150 Roff=1000000000 Vfwd=1 Vrev=1 epsilon=1 revepsilon=1 noiseless)
+
+u3:R2 u3:X Vee noiseless R=10000000000
+u3:M1 Vcc u3:N005 N004 u3:N temp=27
+u3:D4 N003 N005 u3:DI 
+u3:C5 N003 N005 CAPACITANCE=1e-12 Rpar=80000000
+u3:C8 N004 Vee CAPACITANCE=2e-13
+u3:B1 0 u3:N004 I=(9.999999999999999e-06*if(if(v(n005)<=((v(vcc)-0.9)-0.3),v(n005),(v(vcc)-0.9)-(0.3*exp((((v(vcc)-0.9)-0.3)-v(n005))/0.3)))>=((v(vee)+0.9)+0.3),if(v(n005)<=((v(vcc)-0.9)-0.3),v(n005),(v(vcc)-0.9)-(0.3*exp((((v(vcc)-0.9)-0.3)-v(n005))/0.3))),(v(vee)+0.9)+(0.3*exp((if(v(n005)<=((v(vcc)-0.9)-0.3),v(n005),(v(vcc)-0.9)-(0.3*exp((((v(vcc)-0.9)-0.3)-v(n005))/0.3)))-((v(vee)+0.9)+0.3))/0.3))))+(1e-09*v(n005))
+u3:B2 u3:N004 0 I=(9.999999999999999e-06*if(if(v(n003)<=((v(vcc)-0.899)-0.3),v(n003),(v(vcc)-0.899)-(0.3*exp((((v(vcc)-0.899)-0.3)-v(n003))/0.3)))>=((v(vee)+0.899)+0.3),if(v(n003)<=((v(vcc)-0.899)-0.3),v(n003),(v(vcc)-0.899)-(0.3*exp((((v(vcc)-0.899)-0.3)-v(n003))/0.3))),(v(vee)+0.899)+(0.3*exp((if(v(n003)<=((v(vcc)-0.899)-0.3),v(n003),(v(vcc)-0.899)-(0.3*exp((((v(vcc)-0.899)-0.3)-v(n003))/0.3)))-((v(vee)+0.899)+0.3))/0.3))))+(1e-09*v(n003))
+u3:B3 0 u3:N005 I=(1e-06*if(if(v(u3:x)<=((v(vcc)-0.9)-0.5),v(u3:x),(v(vcc)-0.9)-(0.5*exp((((v(vcc)-0.9)-0.5)-v(u3:x))/0.5)))>=((v(vee)+0.9)+0.5),if(v(u3:x)<=((v(vcc)-0.9)-0.5),v(u3:x),(v(vcc)-0.9)-(0.5*exp((((v(vcc)-0.9)-0.5)-v(u3:x))/0.5))),(v(vee)+0.9)+(0.5*exp((if(v(u3:x)<=((v(vcc)-0.9)-0.5),v(u3:x),(v(vcc)-0.9)-(0.5*exp((((v(vcc)-0.9)-0.5)-v(u3:x))/0.5)))-((v(vee)+0.9)+0.5))/0.5))))+(1e-12*v(u3:x))
+u3:C9 Vcc N005 CAPACITANCE=5e-13 Rpar=1120000000000 noiseless
+u3:C4 N005 Vee CAPACITANCE=5e-13 Rpar=1120000000000 noiseless
+u3:C10 Vcc N003 CAPACITANCE=5e-13 Rpar=1120000000000 noiseless
+u3:A1 0 u3:N004 0 0 0 0 u3:X 0 OTA g=0.00015 Iout=7e-06 Cout=2.8e-11 en=9.800000000000002e-09 enk=4 Vhigh=1e+308 Vlow=-1e+308
+u3:A2 N003 N005 0 0 0 0 0 0 OTA g=0 in=1e-13 ink=70
+u3:C2 u3:N004 0 CAPACITANCE=7.5e-13 Rpar=100000 noiseless
+u3:R1 Vcc u3:X noiseless R=10000000000
+u3:M2 Vee u3:N005 N004 u3:P temp=27
+u3:D1 N004 u3:X u3:X 
+u3:C3 u3:N005 0 CAPACITANCE=7.5e-14 Rpar=1000000 noiseless
+u3:C7 Vcc N004 CAPACITANCE=2e-13
+u3:C6 N003 Vee CAPACITANCE=5e-13 Rpar=1120000000000 noiseless
+.model u3:X D(Ron=10000 Roff=1000000000000 Vfwd=0.82 Vrev=0.82 epsilon=0.1 revepsilon=0.1)
+.model u3:N VDMOS(Vto=-0.3 Kp=0.05)
+.model u3:P VDMOS(Vto=0.3 Kp=0.05)
+.model u3:DI D(Ron=1150 Roff=1000000000 Vfwd=1 Vrev=1 epsilon=1 revepsilon=1 noiseless)
+
+.end
+
+solver = Normal
+Maximum thread count: 20
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+Gmin = 1.07374
+vernier = 0.5
+vernier = 0.25
+vernier = 0.125
+vernier = 0.0625
+Gmin = 1.08884
+vernier = 0.03125
+vernier = 0.015625
+Gmin = 1.03122
+vernier = 0.0078125
+vernier = 0.00390625
+Gmin = 1.01823
+vernier = 0.00520833
+vernier = 0.00260417
+Gmin = 1.01162
+vernier = 0.00347222
+vernier = 0.00173611
+vernier = 0.00231481
+vernier = 0.00115741
+Gmin = 1.00877
+vernier = 0.00154321
+vernier = 0.000771604
+Gmin = 1.00673
+vernier = 0.00102881
+vernier = 0.000514403
+vernier = 0.00068587
+Gmin = 1.00553
+vernier = 0.000514403
+vernier = 0.00068587
+vernier = 0.000514402
+Gmin = 1.00475
+Gmin = 0
+Gmin stepping failed
+
+Starting source stepping with srcstepmethod=0
+Source Step = 3.0303%
+Source Step = 14.3939%
+Source Step = 21.9697%
+Source Step = 29.5455%
+Source Step = 37.1212%
+Source Step = 44.697%
+vernier = 0.375
+Source Step = 54.5455%
+Source Step = 65.9091%
+Source Step = 77.2727%
+Source Step = 88.6364%
+Source Step = 100%
+Source stepping succeeded in finding the operating point.
+
+Total elapsed time: 1.634 seconds.
+
+Files loaded:
+C:\Users\USER\Desktop\PreLab4-402101996\part1.net
+C:\Users\USER\AppData\Local\LTspice\lib\sub\LTC.lib
+
